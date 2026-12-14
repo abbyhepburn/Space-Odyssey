@@ -27,5 +27,4 @@
 .pad-keys kbd {color:white;font:bold 11px monospace;white-space:nowrap}
 .controller-hud:has(.pad-keys) {max-width:calc(100vw - 24px)}
 
-.controller-hud .keyboard-guide-link {display:block;width:100%;margin:5px 0 0;padding:4px;color:#c6efff;border:1px solid #477485;background:#142c40;border-radius:5px;font-size:12px;cursor:pointer}
-body:has(.help-layer) .controller-hud,.game:has(.challenge-tutorial) .keyboard-guide-link {display:none}
+body:has(.help-layer) .controller-hud {display:none}

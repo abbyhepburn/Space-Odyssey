@@ -46,9 +46,10 @@ export default function useControllerUi({game,ui,connected,send}){
    const panelOpen=context.help||context.catalog||context.information||context.discovery||context.controllerPanel;
    if(!panelOpen&&target&&disabled(target))continue;
    const fallback=selector?document.querySelector(selector):null;
-   // An open information/control panel is a toggle: the very next remote
+   // Allow tab selection in Controls. Otherwise the next remote
    // press closes it, including when the pointer still rests over a control.
-   const button=panelOpen?fallback:(target||fallback);
+   const tab = context.help && target?.matches('[role="tab"]');
+   const button=panelOpen && !tab ? fallback : (target||fallback);
    if(button&&!disabled(button)){
     button.click();
     // One UI transition per snapshot, so simultaneous presses cannot click
