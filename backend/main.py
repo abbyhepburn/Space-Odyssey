@@ -300,4 +300,12 @@ async def bridge_socket(ws:WebSocket):
 # Serve the exact production build beside its API and WebSocket endpoint.
 from fastapi.staticfiles import StaticFiles
 static_dir=Path(__file__).resolve().parent.parent/'frontend'/'dist'
-if static_dir.exists():app.mount('/',StaticFiles(directory=static_dir,html=True),name='game')
+if static_dir.exists():
+    from fastapi.responses import FileResponse
+
+    @app.get('/', include_in_schema=False)
+    @app.get('/index.html', include_in_schema=False)
+    async def game_page():
+        return FileResponse(static_dir/'index.html',headers={'Cache-Control':'no-store'})
+
+    app.mount('/',StaticFiles(directory=static_dir,html=True),name='game')

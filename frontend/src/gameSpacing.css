@@ -20,3 +20,12 @@
   .tutorial-keys {gap:2px 8px;margin:2px 0 4px;font-size:12px}
   .tutorial-keys kbd {padding:1px 3px}
 }
+
+.controller-hud:has(.pad-keys) .cursor-row,.pad-keys {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pad-keys {margin-top:6px;font-size:11px;line-height:1.55;text-transform:capitalize;color:#bcebf8}
+.pad-keys>div+div {color:#ffd393}
+.pad-keys kbd {color:white;font:bold 11px monospace;white-space:nowrap}
+.controller-hud:has(.pad-keys) {max-width:calc(100vw - 24px)}
+
+.controller-hud .keyboard-guide-link {display:block;width:100%;margin:5px 0 0;padding:4px;color:#c6efff;border:1px solid #477485;background:#142c40;border-radius:5px;font-size:12px;cursor:pointer}
+body:has(.help-layer) .controller-hud,.game:has(.challenge-tutorial) .keyboard-guide-link {display:none}
