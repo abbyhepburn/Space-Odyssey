@@ -20,6 +20,5 @@ export default function ChallengeTutorial({game:g,status,send}){
   <aside className="tutorial-fact"><b>DISCOVER {g.planet}</b><p>{g.education?.fact}</p></aside>
   <p className="tutorial-tip">Share one keyboard or use your motion remotes.</p>
   <footer><div><button onClick={()=>send('FLIGHT,REGENERATE')}>Different game ↻</button><button onClick={()=>send('FLIGHT,SURFACE_GAME')}>{['MERCURY','VENUS','EARTH','MARS'].includes(g.planet)?'Play ground game':g.planet==='SATURN'?'Play ring course':'Play orbital game'}</button><button onClick={()=>send('FLIGHT,EXPLORE')}>Leave planet ↗</button></div><button className="tutorial-start" onClick={()=>send('FLIGHT,P1,SELECT')}>START CHALLENGE <small>P1 · ENTER, E OR JOYSTICK BUTTON</small></button></footer>
-  <small className="tutorial-source">{g.source}</small>
  </section>;
 }
