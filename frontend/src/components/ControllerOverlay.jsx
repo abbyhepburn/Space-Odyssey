@@ -7,7 +7,7 @@ function KeyboardHints({game}){
  return <div className="pad-keys">{[0,1].map(i=><div key={i}>
    {playing ? game.mission?.movements.map(({control})=>
      <div key={control}>{control==='DUCK'?'Hold duck':control.toLowerCase()} <kbd>{keyLabels[control]?.[i]}</kbd></div>
-   ) : i===0 ? null
+   ) : i===0 ? <><div>Fly <kbd>W/S</kbd></div><div>Turn <kbd>A/D</kbd></div><div>Select <kbd>E</kbd></div></>
    : <><div>Level <kbd>J/L</kbd></div><div>or <kbd>←/→</kbd></div></>}
  </div>)}</div>;
 }
